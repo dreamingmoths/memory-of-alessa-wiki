@@ -80,6 +80,7 @@ ol {
 
 .nav-list li.active a {
     color: var(--background);
+    text-decoration: none;
 }
 
 .main {
@@ -90,7 +91,7 @@ ol {
     box-sizing: border-box;
 }
 
-@media only screen and (max-width: var(--mobile-device-width)) {
+@media only screen and (max-width: 600px) {
     .main {
         width: var(--min-width);
     }
