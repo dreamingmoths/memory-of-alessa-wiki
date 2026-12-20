@@ -54,6 +54,8 @@ def display_progress(label: str, id: str, percent: float) -> Element:
 
     svg = Element("svg", viewBox=f"0 0 {star_width * 10} {star_width}")
 
+    svg.append_child(Element("title").text(f"{star_count:.1f} / 10 stars"))
+
     for i in range(10):
         fill_color = star_count - i < 1.0 and f"url(#{gradient_id})" or "#ffffff"
         star = Element(
