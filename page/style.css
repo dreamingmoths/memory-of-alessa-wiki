@@ -10,7 +10,7 @@ body {
 body {
     --width: 512px;
     --mobile-device-width: 600px;
-    --min-width: 400px;
+    --min-width: 384px;
     --height: 680px;
 
     --background: #020202;
@@ -25,7 +25,7 @@ body {
     align-items: center;
     flex-direction: column;
     overflow-y: scroll;
-    min-width: 400px;
+    min-width: var(--min-width);
 }
 
 a {
