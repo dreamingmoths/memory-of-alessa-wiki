@@ -12,9 +12,10 @@ class AlessaWiki:
         {"id": "credits", "name": "credits"}
     ]
 
-    MATCHED_COLOR   = "#ffffff"
-    UNMATCHED_COLOR = "#000000"
-    STAR_WIDTH      = 36
+    MATCHED_COLOR     = "#ffffff"
+    UNMATCHED_COLOR   = "#000000"
+    STAR_WIDTH        = 36
+    STAR_LEFT_PADDING = 2
 
 def create_nav(page_id: str) -> Element:
     nav = Element("nav")
@@ -34,9 +35,10 @@ def create_nav(page_id: str) -> Element:
     return nav
 
 def display_progress(label: str, id: str, percent: float) -> Element:
-    star_width = AlessaWiki.STAR_WIDTH
-    matched_color = AlessaWiki.MATCHED_COLOR
+    star_width      = AlessaWiki.STAR_WIDTH
+    matched_color   = AlessaWiki.MATCHED_COLOR
     unmatched_color = AlessaWiki.UNMATCHED_COLOR
+    left_offset     = AlessaWiki.STAR_LEFT_PADDING
 
     gradient_id = f"grad-{id}"
     if percent < 1.0:
@@ -62,7 +64,7 @@ def display_progress(label: str, id: str, percent: float) -> Element:
             "use",
             href="#star",
             fill=i < star_count and fill_color or unmatched_color,
-            transform=f"translate({i * star_width}, 0)"
+            transform=f"translate({left_offset + i * star_width}, 0)"
         )
         svg.append_child(star)
 
