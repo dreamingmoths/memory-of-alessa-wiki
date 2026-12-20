@@ -23,7 +23,7 @@ def create_nav(page_id: str) -> Element:
     for page in AlessaWiki.PAGES:
         li = Element("li", class_list=[page_id == page["id"] and "active" or ""])
 
-        a = Element("a", href=f"{page["id"]}.html")
+        a = Element("a", href=page["id"] == "index" and "/" or f"{page["id"]}.html")
         a.text(page["name"])
         
         li.append_child(a)
