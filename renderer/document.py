@@ -26,7 +26,15 @@ class Document:
         return document
 
 class Element:
-    def __init__(self, tag: str = None, id: str = None, class_list: list[str] = None, void: bool = None, fragment=False, children=[], **kwargs):
+    def __init__(self,
+                 tag: str = None,
+                 id: str = None,
+                 class_list: list[str] = None,
+                 void: bool = None,
+                 fragment=False,
+                 children=[], 
+                 indent_inner=True,
+                 **kwargs):
         self.tag = tag
         self.id = id
         self.class_list = class_list or []
@@ -36,6 +44,7 @@ class Element:
         self.fragment = fragment
         self.depth = 0
         self.base_indent = "    "
+        self.indent_inner = indent_inner
 
     def __str__(self):
         indent = self.get_indent()
@@ -54,10 +63,12 @@ class Element:
             if self.void or (self.void is None and not len(self.children)): 
                 result += " />"
             else:
-                result += ">\n"
+                result += ">"
+                result = self.add_spacing(result, "\n")
                 result += self.stringify_children()
-                result += "\n"
-                result += f"{indent}</{self.tag}>"
+                result = self.add_spacing(result, "\n")
+                result = self.add_spacing(result, indent)
+                result += f"</{self.tag}>"
 
         return result
 
@@ -74,7 +85,15 @@ class Element:
             else:
                 return "\n".join(self.get_indent() + line for line in child.splitlines())
 
-        return "\n".join(map(to_string, self.children))
+        result = "\n".join(map(to_string, self.children))
+        if not self.indent_inner:
+            result = result.strip()
+
+        return result
+
+    def add_spacing(self, string: str, spacing: str):
+        if self.indent_inner: string += spacing
+        return string
 
     def append_child(self, element: Element | str):
         self.children.append(element)
