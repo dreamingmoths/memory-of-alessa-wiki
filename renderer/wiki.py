@@ -62,7 +62,6 @@ def display_progress(label: str, id: str, percent: float) -> Element:
             "use",
             href="#star",
             fill=i < star_count and fill_color or unmatched_color,
-            stroke=matched_color,
             transform=f"translate({i * star_width}, 0)"
         )
         svg.append_child(star)
