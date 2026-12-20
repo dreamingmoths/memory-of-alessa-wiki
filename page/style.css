@@ -10,7 +10,7 @@ body {
 body {
     --width: 512px;
     --mobile-device-width: 600px;
-    --min-width: 384px;
+    --min-width: 392px;
     --height: 680px;
 
     --background: #020202;
